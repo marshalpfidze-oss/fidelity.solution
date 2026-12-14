@@ -65,24 +65,24 @@ const googleReviewData = {
 const teamMembers = [
     {
         id: 'team-member-01',
-        name: 'Ray P  Karipache',
-        position: ' C.S.O CHIEF STRATEGIC OFFICER',
+        name: 'Ray P. Karipache',
+        position: 'Chief Strategic Officer',
         photo: 'assets/images/team/teamray.jpeg',
         biography: 'Chief Strategic Officer responsible for driving the overall strategic direction and growth initiatives of the company.',
         socialLinks: []
     },
     {
         id: 'team-member-02',
-        name: 'Tony Witness N',
-        position: ' Founder & C.E.O CHIEF EXECUTIVE OFFICER',
+        name: 'Tony Witness N.',
+        position: 'Founder & Chief Executive Officer',
         photo: 'assets/images/team/teamtony.png',
-        biography: 'Founder & Chief Executive Officer (C.E.O.) leading product strategy, technical development, and digital growth to build scalable, high-impact web and brand experiences.',
+        biography: 'Founder & Chief Executive Officer leading product strategy, technical development, and digital growth to build scalable, high-impact web and brand experiences.',
         socialLinks: []
     },
     {
         id: '79-182426D-73',
         name: 'Deborah Mumpande',
-        position: 'ADMINISTRATOR & CHIEF FINANCIAL OFFICER',
+        position: 'Administrator & Chief Financial Officer',
         photo: 'assets/images/team/teamdeborah.png',
         biography: 'Administrator & Chief Financial Officer (CFO) overseeing daily business operations, financial strategy, budgeting, and compliance to ensure sustainable profitability and smooth organizational execution.',
         socialLinks: []
@@ -90,15 +90,15 @@ const teamMembers = [
     {
         id: '79-182426D-73',
         name: 'Roselyne Mwela',
-        position: 'STRATEGIC OFFICER & ADMINISTRATOR',
+        position: 'Strategic Officer & Administrator',
         photo: 'assets/images/team/teamrossy.png',
         biography: 'Strategic Officer & Administrator responsible for supporting the company’s strategic initiatives and managing administrative operations.',
         socialLinks: []
     },
     {
         id: '79-185014R-84',
-        name: 'Marshal R Pfidze',
-        position: 'WEB DEVELOPER , UI/UX DESIGNER & SEO SPECIALIST',
+        name: 'Marshal R. Pfidze',
+        position: 'Web Developer, UI/UX Designer & SEO Specialist',
         photo: 'assets/images/team/teammarshal.png',
         biography: 'Web Developer, UI/UX Designer, and SEO Specialist architecting scalable, user-centric, and search-engine-optimized web solutions engineered to elevate brand authority and drive measurable business growth.',
         socialLinks: []
@@ -106,15 +106,15 @@ const teamMembers = [
     {
         id: '97-87979167U-05',
         name: 'Ashton Ncube',
-        position: 'SOCIAL MEDIA MANAGER & VIDEO GRAPHER',
+        position: 'Social Media Manager & Videographer',
         photo: 'assets/images/team/teamashton.png',
         biography: 'Social Media Manager & Videographer shooting, editing, and publishing engaging video content while managing social channels to grow brand reach, community engagement, and online conversions.',
         socialLinks: []
     },
     {
         id: '79-2013244K-06',
-        name: 'Deline Munenge ',
-        position: 'CUSTOMER RELATIONS &  THE STRATEGIEST ',
+        name: 'Deline Munenge',
+        position: 'Customer Relations & Strategist',
         photo: 'assets/images/team/teamdelin.webp',
         biography: 'Customer Relations & Strategist building lasting client partnerships, managing key accounts, and developing data-driven growth strategies to maximize satisfaction, retention, and brand impact.',
         socialLinks: []
@@ -122,15 +122,15 @@ const teamMembers = [
     {
         id: '79-1987654L-08',
         name: 'Trevis Dube',
-        position: 'M.P.O MULTIMEDIA PRODUCTION OFFICER',
+        position: 'Multimedia Production Officer',
         photo: 'assets/images/team/teamtrevis.png',
-        biography: 'Multimedia Production Officer (M.P.O.) producing, editing, and delivering high-impact video, audio, and visual content to elevate brand storytelling and audience engagement across digital platforms.',
+        biography: 'Multimedia Production Officer producing, editing, and delivering high-impact video, audio, and visual content to elevate brand storytelling and audience engagement across digital platforms.',
         socialLinks: []
     },
     {
         id: '79-182426D-73',
         name: 'Emmanuel Mthandazo Dube',
-        position: 'GRAPHIC DESIGNER & MEDIA QUALITY CONTROL OFFICER ',
+        position: 'Graphic Designer & Media Quality Control Officer',
         photo: 'assets/images/team/teamemma.png',
         biography: 'Graphic Designer & Media Quality Control Officer creating compelling brand visuals while ensuring every graphic, video, and digital asset meets high standards of polish, consistency, and accuracy before launch.',
         socialLinks: []
@@ -458,7 +458,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const photo = document.createElement('img');
                 photo.className = 'team-photo';
                 photo.src = member.photo;
-                photo.alt = 'Temporary stock portrait; this person is not a Fidelity eSolutions employee.';
+                photo.alt = `${member.name} - ${member.position}`;
                 photo.loading = 'lazy';
                 photo.decoding = 'async';
                 photo.addEventListener('error', () => {
@@ -472,17 +472,26 @@ document.addEventListener('DOMContentLoaded', () => {
             const frontOverlay = document.createElement('span');
             frontOverlay.className = 'team-card-overlay';
 
-            const memberNumber = document.createElement('span');
-            memberNumber.className = 'team-card-number';
-            memberNumber.textContent = `0${index + 1}`;
+            const frontInfo = document.createElement('div');
+            frontInfo.className = 'team-card-front-info';
+
+            const memberName = document.createElement('strong');
+            memberName.className = 'team-card-front-name';
+            memberName.textContent = member.name;
+
+            const memberRole = document.createElement('span');
+            memberRole.className = 'team-card-front-role';
+            memberRole.textContent = member.position;
+
+            frontInfo.append(memberName, memberRole);
 
             const frontHint = document.createElement('span');
             frontHint.className = 'team-card-hint';
             const hintDot = document.createElement('span');
             hintDot.className = 'team-card-hint-dot';
-            frontHint.append(hintDot, document.createTextNode('Click to meet'));
+            frontHint.append(hintDot, document.createTextNode('View Bio'));
 
-            frontOverlay.append(memberNumber, frontHint);
+            frontOverlay.append(frontInfo, frontHint);
             frontButton.appendChild(frontOverlay);
             front.appendChild(frontButton);
 
@@ -496,7 +505,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const backEyebrow = document.createElement('span');
             backEyebrow.className = 'team-card-eyebrow';
-            backEyebrow.textContent = 'Temporary profile · Replace before launch';
+            backEyebrow.textContent = 'Team Profile';
 
             const name = document.createElement('h3');
             name.className = 'team-card-name';
@@ -706,19 +715,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const serviceModal = document.getElementById('serviceModal');
     const modalClose = document.getElementById('modalClose');
 
-    window.openServiceModal = (key) => {
+    const openServiceModal = (key) => {
         const data = serviceData[key];
-        if (data) {
-            document.getElementById('modalTitle').innerText = data.title;
-            document.getElementById('modalIcon').className = `modal-icon ${data.icon}`;
-            document.getElementById('modalBody').innerHTML = `<p>${data.description}</p>`;
+        if (data && serviceModal) {
+            const titleEl = document.getElementById('modalTitle');
+            const iconEl = document.getElementById('modalIcon');
+            const bodyEl = document.getElementById('modalBody');
+            if (titleEl) titleEl.innerText = data.title;
+            if (iconEl) iconEl.className = `modal-icon ${data.icon}`;
+            if (bodyEl) bodyEl.innerHTML = `<p>${data.description}</p>`;
             serviceModal.classList.remove('hidden');
         }
     };
 
-    window.closeServiceModal = () => {
-        serviceModal.classList.add('hidden');
+    const closeServiceModal = () => {
+        if (serviceModal) {
+            serviceModal.classList.add('hidden');
+        }
     };
+
+    window.openServiceModal = openServiceModal;
+    window.closeServiceModal = closeServiceModal;
 
     if (modalClose) {
         modalClose.addEventListener('click', closeServiceModal);
