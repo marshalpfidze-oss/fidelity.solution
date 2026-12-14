@@ -3,24 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fidelity Solutions | Premium Digital Marketing & Software Engineering</title>
+    <title>Fidelity Solutions | Digital Marketing &amp; Software Engineering</title>
+    <meta name="description" content="Fidelity Solutions is a Victoria Falls digital agency offering web development, SEO, digital marketing and AI engineering for businesses in Zimbabwe and beyond.">
+    <link rel="canonical" href="https://fidelityesolutions.co.zw/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Fidelity Solutions | Digital Marketing &amp; Software Engineering">
+    <meta property="og:description" content="Web development, SEO, digital marketing and AI engineering from Victoria Falls.">
+    <meta property="og:url" content="https://fidelityesolutions.co.zw/">
+    <meta property="og:image" content="https://fidelityesolutions.co.zw/assets/fidelity-solutions-logo.png">
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="assets/fidelity-solutions-logo.png">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" type="image/png" href="/assets/fidelity-icon.png">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <!-- Header / Navigation Bar -->
     <header class="navbar" id="navbar">
         <div class="container nav-container">
             <a href="#home" class="logo">
-                <img class="logo-image" src="assets/fidelity-solutions-logo.png" alt="Fidelity Solutions">
+                <img class="logo-image" src="/assets/fidelity-logo.webp" width="384" height="256" alt="Fidelity Solutions">
             </a>
-            
-            <nav class="nav-links" id="navLinks">
+
+            <nav class="nav-links" id="navLinks" aria-label="Main navigation">
                 <a href="#home" class="nav-link active">Home</a>
                 <a href="#about" class="nav-link">About Us</a>
                 <a href="#services" class="nav-link">Services</a>
@@ -37,40 +45,41 @@
                     <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab font-icon fa-facebook-f"></i></a>
                     <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fab font-icon fa-linkedin-in"></i></a>
                 </div>
-                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+                <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
                     <i class="fas fa-bars"></i>
                 </button>
             </div>
         </div>
     </header>
 
+    <main id="main" tabindex="-1">
     <!-- Hero Section -->
     <section id="home" class="hero">
-        <video class="hero-video" autoplay muted loop playsinline preload="none" data-video-src="" aria-hidden="true"></video>
+        <video class="hero-video" muted loop playsinline preload="none" data-video-src="" aria-hidden="true"></video>
         <div class="hero-video-overlay" aria-hidden="true"></div>
         <div class="hero-bg-glow"></div>
         <div class="container hero-container">
             <div class="hero-content">
-                <div class="badge"><i class="fas fa-rocket"></i> Victoria Falls & Global Digital Agency</div>
-                <h1>Empowering Brands with <span class="text-gradient">Data-Driven Growth</span> & AI Engineering</h1>
+                <div class="badge"><i class="fas fa-rocket"></i> Victoria Falls &amp; Global Digital Agency</div>
+                <h1>Empowering Brands with <span class="text-gradient">Data-Driven Growth</span> &amp; AI Engineering</h1>
                 <p>We transform businesses through high-converting web development, targeted SEO campaigns, interactive AI integrations, and high-impact digital marketing strategies.</p>
-                
+
                 <div class="hero-cta-group">
-                    <a href="#audit" class="btn btn-primary"><i class="fas fa-chart-line"></i> Check Your SEO Score</a>
+                    <a href="#audit" class="btn btn-primary"><i class="fas fa-chart-line"></i> Request a Free SEO Audit</a>
                     <a href="#services" class="btn btn-secondary">Explore Services <i class="fas fa-arrow-right"></i></a>
                 </div>
 
                 <div class="hero-stats">
                     <div class="stat-item">
-                        <span class="stat-number" data-target="10">0</span><span class="plus">+</span>
+                        <span class="stat-number" data-target="10">10</span><span class="plus">+</span>
                         <span class="stat-label">Years Experience</span>
                     </div>
                     <div class="stat-item">
-                        <span class="stat-number" data-target="350">0</span><span class="plus">+</span>
+                        <span class="stat-number" data-target="350">350</span><span class="plus">+</span>
                         <span class="stat-label">Projects Completed</span>
                     </div>
                     <div class="stat-item">
-                        <span class="stat-number" data-target="99">0</span><span class="plus">%</span>
+                        <span class="stat-number" data-target="99">99</span><span class="plus">%</span>
                         <span class="stat-label">Client Satisfaction</span>
                     </div>
                 </div>
@@ -85,13 +94,12 @@
                             <span class="dot green"></span>
                         </div>
                         <div class="visual-content">
-                            <div class="code-preview">
-                                <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-str">"fidelity-growth"</span><span class="c-tag">&gt;</span><br>
-                                &nbsp;&nbsp;<span class="c-tag">&lt;h3&gt;</span>Maximizing Digital ROI<span class="c-tag">&lt;/h3&gt;</span><br>
-                                &nbsp;&nbsp;<span class="c-tag">&lt;p&gt;</span>Deploying AI Agent Solutions...<span class="c-tag">&lt;/p&gt;</span><br>
-                                <span class="c-tag">&lt;/div&gt;</span>
+                            <div class="growth-preview">
+                                <span>Fidelity Growth</span>
+                                <strong>Maximizing Digital ROI</strong>
+                                <span>AI agent solutions and search optimization</span>
                             </div>
-                            <div class="mini-chart">
+                            <div class="mini-chart" aria-hidden="true">
                                 <div class="bar bar-1"></div>
                                 <div class="bar bar-2"></div>
                                 <div class="bar bar-3"></div>
@@ -104,7 +112,7 @@
                     <div class="floating-badge badge-1">
                         <i class="fas fa-robot text-primary"></i>
                         <div>
-                            <strong>AI Agent Live</strong>
+                            <strong>AI Agents</strong>
                             <small>Automated Engagements</small>
                         </div>
                     </div>
@@ -112,7 +120,7 @@
                     <div class="floating-badge badge-2">
                         <i class="fas fa-arrow-up-right-dots text-accent"></i>
                         <div>
-                            <strong>+340% SEO Traffic</strong>
+                            <strong>SEO &amp; Search</strong>
                             <small>Organic Growth</small>
                         </div>
                     </div>
@@ -155,7 +163,7 @@
                     <div class="service-icon"><i class="fas fa-code"></i></div>
                     <h3>Web Development</h3>
                     <p>Building high-performance, fast-loading, and responsive web systems that convert visitors into loyal customers.</p>
-                    <button class="service-btn" onclick="openServiceModal('web-dev')">Learn More <i class="fas fa-chevron-right"></i></button>
+                    <button type="button" class="service-btn" onclick="openServiceModal('web-dev')">Learn More <i class="fas fa-chevron-right"></i></button>
                 </div>
 
                 <!-- Service Card 2 -->
@@ -163,7 +171,7 @@
                     <div class="service-icon"><i class="fas fa-mobile-screen-button"></i></div>
                     <h3>App Development</h3>
                     <p>Custom native and cross-platform mobile apps built for iOS and Android with intuitive user experience.</p>
-                    <button class="service-btn" onclick="openServiceModal('app-dev')">Learn More <i class="fas fa-chevron-right"></i></button>
+                    <button type="button" class="service-btn" onclick="openServiceModal('app-dev')">Learn More <i class="fas fa-chevron-right"></i></button>
                 </div>
 
                 <!-- Service Card 3 -->
@@ -171,7 +179,7 @@
                     <div class="service-icon"><i class="fas fa-share-nodes"></i></div>
                     <h3>Social Media Marketing</h3>
                     <p>Targeted audience acquisition, community management, and campaign execution to elevate brand presence.</p>
-                    <button class="service-btn" onclick="openServiceModal('smm')">Learn More <i class="fas fa-chevron-right"></i></button>
+                    <button type="button" class="service-btn" onclick="openServiceModal('smm')">Learn More <i class="fas fa-chevron-right"></i></button>
                 </div>
 
                 <!-- Service Card 4 -->
@@ -179,7 +187,7 @@
                     <div class="service-icon"><i class="fas fa-pen-nib"></i></div>
                     <h3>Content Marketing</h3>
                     <p>Strategic content creation, blog management, copy writing, and multi-channel asset distribution.</p>
-                    <button class="service-btn" onclick="openServiceModal('content')">Learn More <i class="fas fa-chevron-right"></i></button>
+                    <button type="button" class="service-btn" onclick="openServiceModal('content')">Learn More <i class="fas fa-chevron-right"></i></button>
                 </div>
 
                 <!-- Service Card 5 -->
@@ -187,15 +195,15 @@
                     <div class="service-icon"><i class="fas fa-camera"></i></div>
                     <h3>Mobile Product Photography</h3>
                     <p>Creative high-resolution product photography and videography designed to boost e-commerce sales.</p>
-                    <button class="service-btn" onclick="openServiceModal('photo')">Learn More <i class="fas fa-chevron-right"></i></button>
+                    <button type="button" class="service-btn" onclick="openServiceModal('photo')">Learn More <i class="fas fa-chevron-right"></i></button>
                 </div>
 
                 <!-- Service Card 6 -->
                 <div class="service-card" data-service="ai-eng">
                     <div class="service-icon"><i class="fas fa-brain"></i></div>
-                    <h3>AI Engineering & Agents</h3>
+                    <h3>AI Engineering &amp; Agents</h3>
                     <p>Deploying tailored artificial intelligence systems, custom chatbots, and business automation workflows.</p>
-                    <button class="service-btn" onclick="openServiceModal('ai-eng')">Learn More <i class="fas fa-chevron-right"></i></button>
+                    <button type="button" class="service-btn" onclick="openServiceModal('ai-eng')">Learn More <i class="fas fa-chevron-right"></i></button>
                 </div>
 
                 <!-- Service Card 7 -->
@@ -203,7 +211,7 @@
                     <div class="service-icon"><i class="fas fa-magnifying-glass-chart"></i></div>
                     <h3>SEO Optimization</h3>
                     <p>Data-driven technical and on-page Search Engine Optimization to secure organic page #1 Google rankings.</p>
-                    <button class="service-btn" onclick="openServiceModal('seo')">Learn More <i class="fas fa-chevron-right"></i></button>
+                    <button type="button" class="service-btn" onclick="openServiceModal('seo')">Learn More <i class="fas fa-chevron-right"></i></button>
                 </div>
 
                 <!-- Service Card 8 -->
@@ -211,15 +219,15 @@
                     <div class="service-icon"><i class="fas fa-rectangle-ad"></i></div>
                     <h3>PPC Advertising</h3>
                     <p>High-ROI pay-per-click Google Ads and Meta Ads engineered to produce immediate lead generation.</p>
-                    <button class="service-btn" onclick="openServiceModal('ppc')">Learn More <i class="fas fa-chevron-right"></i></button>
+                    <button type="button" class="service-btn" onclick="openServiceModal('ppc')">Learn More <i class="fas fa-chevron-right"></i></button>
                 </div>
 
                 <!-- Service Card 9 -->
                 <div class="service-card" data-service="monitoring">
                     <div class="service-icon"><i class="fas fa-heart-pulse"></i></div>
-                    <h3>Website Health & Monitoring</h3>
+                    <h3>Website Health &amp; Monitoring</h3>
                     <p>24/7 security patch tracking, page speed checks, uptime monitoring, and proactive site maintenance.</p>
-                    <button class="service-btn" onclick="openServiceModal('monitoring')">Learn More <i class="fas fa-chevron-right"></i></button>
+                    <button type="button" class="service-btn" onclick="openServiceModal('monitoring')">Learn More <i class="fas fa-chevron-right"></i></button>
                 </div>
 
                 <!-- Service Card 10 -->
@@ -227,7 +235,7 @@
                     <div class="service-icon"><i class="fas fa-palette"></i></div>
                     <h3>Graphic Design</h3>
                     <p>High-converting graphic concepts, brand collateral, promotional flyers, and social media visual identity.</p>
-                    <button class="service-btn" onclick="openServiceModal('graphic')">Learn More <i class="fas fa-chevron-right"></i></button>
+                    <button type="button" class="service-btn" onclick="openServiceModal('graphic')">Learn More <i class="fas fa-chevron-right"></i></button>
                 </div>
             </div>
         </div>
@@ -247,7 +255,7 @@
                 <div class="step-card">
                     <div class="step-number">01</div>
                     <div class="step-icon"><i class="fas fa-stethoscope"></i></div>
-                    <h3>Site Audit & Health Check</h3>
+                    <h3>Site Audit &amp; Health Check</h3>
                     <p>We analyze your existing setup, diagnose bottlenecks, assess SEO scores, and isolate high-value opportunities.</p>
                 </div>
 
@@ -255,7 +263,7 @@
                 <div class="step-card">
                     <div class="step-number">02</div>
                     <div class="step-icon"><i class="fas fa-file-signature"></i></div>
-                    <h3>Proposal & Strategy Brief</h3>
+                    <h3>Proposal &amp; Strategy Brief</h3>
                     <p>We assemble a tailored scope of work with clear timelines, deliverables, and transparent pricing structures.</p>
                 </div>
 
@@ -263,7 +271,7 @@
                 <div class="step-card">
                     <div class="step-number">03</div>
                     <div class="step-icon"><i class="fas fa-laptop-code"></i></div>
-                    <h3>Execution & Engineering</h3>
+                    <h3>Execution &amp; Engineering</h3>
                     <p>Hands to keyboards! Our software engineers, designers, and marketers execute agreed objectives swiftly.</p>
                 </div>
 
@@ -271,7 +279,7 @@
                 <div class="step-card">
                     <div class="step-number">04</div>
                     <div class="step-icon"><i class="fas fa-chart-pie"></i></div>
-                    <h3>Reporting & Analysis</h3>
+                    <h3>Reporting &amp; Analysis</h3>
                     <p>Monthly analytics, rankings updates, conversion metrics, and site health audits delivered directly to you.</p>
                 </div>
             </div>
@@ -290,7 +298,7 @@
             <div class="portfolio-grid">
                 <article class="portfolio-card">
                     <div class="work-preview website-preview" aria-hidden="true">
-                        <img src="assets/images/webd.png" alt="">
+                        <img src="assets/images/webd.png" alt="" width="680" height="451" loading="lazy" decoding="async">
                     </div>
                     <div class="portfolio-card-content">
                         <span class="portfolio-category">Web development</span>
@@ -301,7 +309,7 @@
 
                 <article class="portfolio-card">
                     <div class="work-preview search-preview" aria-hidden="true">
-                        <img src="assets/images/seo.png" alt="">
+                        <img src="assets/images/seo.png" alt="" width="547" height="365" loading="lazy" decoding="async">
                     </div>
                     <div class="portfolio-card-content">
                         <span class="portfolio-category">SEO &amp; digital marketing</span>
@@ -312,7 +320,7 @@
 
                 <article class="portfolio-card">
                     <div class="work-preview automation-preview" aria-hidden="true">
-                        <img src="assets/images/ai.png" alt="">
+                        <img src="assets/images/ai.png" alt="" width="275" height="183" loading="lazy" decoding="async">
                     </div>
                     <div class="portfolio-card-content">
                         <span class="portfolio-category">AI &amp; automation</span>
@@ -331,7 +339,7 @@
                 <div class="about-image-col">
                     <div class="image-stack">
                         <div class="stack-img main-img">
-                            <img src="images/about-us.jpg" alt="Fidelity Solutions team at work" class="about-photo">
+                            <img src="images/about-us.jpg" alt="Fidelity Solutions team at work" class="about-photo" width="953" height="768" loading="lazy" decoding="async">
                         </div>
                         <div class="experience-badge">
                             <h3>10+</h3>
@@ -348,11 +356,11 @@
                     <div class="about-bullets">
                         <div class="bullet-item">
                             <i class="fas fa-check-circle"></i>
-                            <span>Transparent Monthly Reporting & KPIs</span>
+                            <span>Transparent Monthly Reporting &amp; KPIs</span>
                         </div>
                         <div class="bullet-item">
                             <i class="fas fa-check-circle"></i>
-                            <span>Custom Scalable AI & Software Engineering</span>
+                            <span>Custom Scalable AI &amp; Software Engineering</span>
                         </div>
                         <div class="bullet-item">
                             <i class="fas fa-check-circle"></i>
@@ -371,50 +379,26 @@
         <div class="container">
             <div class="audit-card">
                 <div class="audit-content">
-                    <span class="sub-heading light">Instant Website Health & SEO Score</span>
-                    <h2>Check Your Website Performance</h2>
-                    <p>Enter your website URL below to run an instant analysis on speed, SEO score, mobile responsiveness, and site security.</p>
+                    <span class="sub-heading light">Website Health &amp; Search Visibility</span>
+                    <h2>Request a Free SEO Audit</h2>
+                    <p>Share your website and email so our team can follow up about your site’s search visibility, speed, and mobile usability.</p>
 
-                    <form id="seoAuditForm" class="audit-form">
-                        <div class="input-group">
-                            <i class="fas fa-globe"></i>
-                            <input type="url" id="auditUrl" placeholder="https://yourwebsite.com" required>
-                            <button type="submit" class="btn btn-accent">Run Audit <i class="fas fa-search"></i></button>
+                    <form id="seoAuditForm" name="seo-audit" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="audit-form" data-success="Thanks! We received your SEO audit request.">
+                        <input type="hidden" name="form-name" value="seo-audit">
+                        <div hidden><label>Leave this field empty <input type="text" name="bot-field"></label></div>
+                        <div class="audit-fields">
+                            <div class="form-group">
+                                <label for="auditUrl">Website URL</label>
+                                <input type="url" id="auditUrl" name="website" autocomplete="url" placeholder="https://yourwebsite.com" pattern="https?://.+" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="auditEmail">Email address</label>
+                                <input type="email" id="auditEmail" name="email" autocomplete="email" required>
+                            </div>
                         </div>
+                        <button type="submit" class="btn btn-accent">Request Audit <i class="fas fa-arrow-right"></i></button>
+                        <p class="form-status" role="status"></p>
                     </form>
-
-                    <!-- Audit Result Card (Hidden by default) -->
-                    <div id="auditResult" class="audit-result hidden">
-                        <div class="audit-header">
-                            <div>
-                                <h4 id="resUrl">https://example.com</h4>
-                                <small>Audit generated just now</small>
-                            </div>
-                            <div class="score-pill" id="scorePill">Score: 88/100</div>
-                        </div>
-                        <div class="audit-metrics">
-                            <div class="metric">
-                                <span class="metric-label">SEO Optimization</span>
-                                <div class="progress-bar"><div class="progress" style="width: 85%;"></div></div>
-                            </div>
-                            <div class="metric">
-                                <span class="metric-label">Page Load Speed</span>
-                                <div class="progress-bar"><div class="progress" style="width: 72%;"></div></div>
-                            </div>
-                            <div class="metric">
-                                <span class="metric-label">Mobile Usability</span>
-                                <div class="progress-bar"><div class="progress" style="width: 94%;"></div></div>
-                            </div>
-                            <div class="metric">
-                                <span class="metric-label">Security & SSL</span>
-                                <div class="progress-bar"><div class="progress" style="width: 100%;"></div></div>
-                            </div>
-                        </div>
-                        <div class="audit-action">
-                            <p><i class="fas fa-lightbulb text-warning"></i> <strong>Recommendation:</strong> Improve mobile image compression and meta-descriptions to boost rankings by 25%.</p>
-                            <a href="#contact" class="btn btn-outline btn-sm">Get Help Fixing Issues</a>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -429,7 +413,7 @@
                 <p>Get to know the people bringing thoughtful strategy and technology to every project.</p>
             </div>
 
-            <div class="team-grid" id="teamGrid" aria-label="Meet our team"></div>
+            <div class="team-grid" id="teamGrid"></div>
         </div>
     </section>
 
@@ -441,7 +425,7 @@
                 <h2>Businesses we’re proud to work with</h2>
                 <p>Meet the partners who help us deliver thoughtful experiences and services.</p>
             </div>
-            <div class="partners-grid" id="partnersGrid" aria-label="Trusted partners"></div>
+            <div class="partners-grid" id="partnersGrid"></div>
         </div>
     </section>
 
@@ -488,7 +472,7 @@
                 </aside>
 
                 <div class="google-reviews-content">
-                    <div class="google-review-grid" id="googleReviewGrid" aria-label="Customer reviews from Google" hidden></div>
+                    <div class="google-review-grid" id="googleReviewGrid" hidden></div>
                     <div class="google-reviews-empty" id="googleReviewsEmpty" role="status">
                         <span class="google-reviews-empty-icon" aria-hidden="true"><i class="fas fa-comment-dots"></i></span>
                         <span class="google-reviews-empty-label">Genuine feedback only</span>
@@ -524,7 +508,7 @@
                             <i class="fas fa-phone-volume"></i>
                             <div>
                                 <strong>Alternative Contact</strong>
-                                <p><a href="tel:+263782628369">+263 78 262 8369</a></p>
+                                <p><a href="tel:+263782628369">+263&nbsp;78&nbsp;262&nbsp;8369</a></p>
                             </div>
                         </div>
                         <div class="info-item">
@@ -545,24 +529,26 @@
                 </div>
 
                 <div class="contact-form-card">
-                    <form id="contactForm">
+                    <form id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-success="Thanks! We received your message.">
+                        <input type="hidden" name="form-name" value="contact">
+                        <div hidden><label>Leave this field empty <input type="text" name="bot-field"></label></div>
                         <h3>Send Us a Message</h3>
                         <div class="form-group">
                             <label for="name">Your Name</label>
-                            <input type="text" id="name" required placeholder="John Doe">
+                            <input type="text" id="name" name="name" autocomplete="name" required>
                         </div>
                         <div class="form-group">
                             <label for="email">Email Address</label>
-                            <input type="email" id="email" required placeholder="john@company.com">
+                            <input type="email" id="email" name="email" autocomplete="email" required>
                         </div>
                         <div class="form-group">
                             <label for="service">Interested Service</label>
-                            <select id="service" required>
+                            <select id="service" name="service" required>
                                 <option value="" disabled selected>Select a Service</option>
                                 <option value="Web Development">Web Development</option>
                                 <option value="App Development">App Development</option>
                                 <option value="Social Media Marketing">Social Media Marketing</option>
-                                <option value="AI Engineering">AI Engineering & Chatbots</option>
+                                <option value="AI Engineering">AI Engineering &amp; Chatbots</option>
                                 <option value="SEO Optimization">SEO Optimization</option>
                                 <option value="PPC Advertising">PPC Ads</option>
                                 <option value="Other">Other / General Inquiry</option>
@@ -570,21 +556,23 @@
                         </div>
                         <div class="form-group">
                             <label for="message">Project Brief / Message</label>
-                            <textarea id="message" rows="4" required placeholder="Tell us about your project or goals..."></textarea>
+                            <textarea id="message" name="message" rows="4" required placeholder="Tell us about your project or goals..."></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary btn-block">Send Message <i class="fas fa-paper-plane"></i></button>
+                        <p class="form-status" role="status"></p>
                     </form>
                 </div>
             </div>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
         <div class="container footer-container">
             <div class="footer-col brand-col">
                 <a href="#home" class="logo">
-                    <img class="logo-image" src="assets/fidelity-solutions-logo.png" alt="Fidelity Solutions">
+                    <img class="logo-image" src="/assets/fidelity-logo.webp" width="384" height="256" alt="Fidelity Solutions" loading="lazy" decoding="async">
                 </a>
                 <p>High-impact digital marketing, custom software engineering, and AI automation tailored for growing businesses.</p>
                 <div class="footer-socials">
@@ -619,7 +607,7 @@
             <div class="footer-col">
                 <h4>Contact Details</h4>
                 <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/263775897169?text=Hello%20Fidelity%20eSolutions!%20I%20would%20like%20to%20enquire%20about%20your%20services" target="_blank" rel="noopener noreferrer">+263 77 589 7169</a></p>
-                <p><i class="fas fa-phone"></i> <a href="tel:+263782628369">+263 78 262 8369</a></p>
+                <p><i class="fas fa-phone"></i> <a href="tel:+263782628369">+263&nbsp;78&nbsp;262&nbsp;8369</a></p>
                 <p><i class="fas fa-envelope"></i> <a href="mailto:info@fidelityesolutions.co.zw">info@fidelityesolutions.co.zw</a></p>
                 <p><i class="fas fa-map-marker-alt"></i> Victoria Falls, Zimbabwe</p>
             </div>
@@ -627,10 +615,6 @@
         <div class="footer-bottom">
             <div class="container bottom-flex">
                 <p>&copy; 2026 Fidelity eSolutions. All Rights Reserved. Powered by FidelityeSolution.</p>
-                <div class="legal-links">
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Terms of Service</a>
-                </div>
             </div>
         </div>
     </footer>
@@ -640,9 +624,9 @@
     </a>
 
     <!-- Service Details Modal -->
-    <div id="serviceModal" class="modal-overlay hidden">
+    <dialog id="serviceModal" class="service-dialog" aria-labelledby="modalTitle">
         <div class="modal-card">
-            <button class="modal-close" id="modalClose">&times;</button>
+            <button class="modal-close" id="modalClose" type="button" aria-label="Close service details" autofocus>&times;</button>
             <div class="modal-header">
                 <div class="modal-icon" id="modalIcon"><i class="fas fa-info-circle"></i></div>
                 <h3 id="modalTitle">Service Details</h3>
@@ -651,15 +635,15 @@
                 <p>Detailed service descriptions will render here dynamically.</p>
             </div>
             <div class="modal-footer">
-                <a href="#contact" class="btn btn-primary" onclick="closeServiceModal()">Request Quote</a>
+                <a href="#contact" class="btn btn-primary">Request Quote</a>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <!-- Floating Interactive AI Chatbot Widget ("Fidelity AI") -->
     <div class="chat-widget" id="chatWidget">
         <!-- Floating Chat Toggle Button -->
-        <button class="chat-toggle-btn" id="chatToggle" aria-label="Open website assistant" aria-expanded="false" aria-controls="chatPanel">
+        <button type="button" class="chat-toggle-btn" id="chatToggle" aria-label="Open website assistant" aria-expanded="false" aria-controls="chatPanel">
             <i class="fas fa-comments"></i>
         </button>
 
@@ -695,6 +679,6 @@
         </div>
     </div>
 
-    <script src="app.js"></script>
+    <script src="/app.js" defer></script>
 </body>
 </html>
