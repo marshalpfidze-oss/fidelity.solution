@@ -398,7 +398,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (heroVideoSource && !prefersReducedMotion) {
         heroVideo.src = heroVideoSource;
-        heroVideo.load();
+        heroVideo.play().catch(() => {});
     }
 
     const revealObserver = !prefersReducedMotion && 'IntersectionObserver' in window
@@ -627,27 +627,47 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileToggle = document.getElementById('mobileToggle');
     const navLinks = document.getElementById('navLinks');
 
-    if (mobileToggle) {
+    if (mobileToggle && navLinks) {
+        const menuLinks = [...navLinks.querySelectorAll('a')];
+        const setMenuOpen = (open) => {
+            navLinks.classList.toggle('active', open);
+            document.body.classList.toggle('nav-open', open);
+            mobileToggle.setAttribute('aria-expanded', String(open));
+            mobileToggle.querySelector('i').className = open ? 'fas fa-xmark' : 'fas fa-bars';
+        };
+        const updateCurrentLink = () => {
+            const locationHash = window.location.hash || '#home';
+            menuLinks.forEach(link => {
+                const isCurrent = link.hash === locationHash;
+                link.classList.toggle('active', isCurrent);
+                if (isCurrent) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
+            });
+        };
+        document.documentElement.classList.add('nav-ready');
         mobileToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            document.body.classList.toggle('nav-open', navLinks.classList.contains('active'));
-            const icon = mobileToggle.querySelector('i');
-            if (navLinks.classList.contains('active')) {
-                icon.className = 'fas fa-xmark';
-            } else {
-                icon.className = 'fas fa-bars';
+            const open = !navLinks.classList.contains('active');
+            setMenuOpen(open);
+            if (open) menuLinks[0]?.focus();
+        });
+        menuLinks.forEach(link => link.addEventListener('click', () => {
+            const destination = document.getElementById(link.hash.slice(1));
+            if (destination && navLinks.classList.contains('active')) {
+                destination.tabIndex = -1;
+                destination.focus({ preventScroll: true });
+            }
+            setMenuOpen(false);
+        }));
+        window.addEventListener('hashchange', updateCurrentLink);
+        updateCurrentLink();
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && navLinks.classList.contains('active')) {
+                setMenuOpen(false);
+                mobileToggle.focus();
             }
         });
+        window.matchMedia('(max-width: 1100px)').addEventListener('change', () => setMenuOpen(false));
     }
-
-    // Close menu on link click
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-            document.body.classList.remove('nav-open');
-            if(mobileToggle) mobileToggle.querySelector('i').className = 'fas fa-bars';
-        });
-    });
 
     // 2. Animate the published company statistics when they enter view.
     const statNumbers = document.querySelectorAll('.stat-number[data-target]');
@@ -693,24 +713,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // 3. Interactive SEO Audit Tool Form Simulation
-    const auditForm = document.getElementById('seoAuditForm');
-    const auditResult = document.getElementById('auditResult');
-    const resUrl = document.getElementById('resUrl');
-
-    if (auditForm) {
-        auditForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const urlInput = document.getElementById('auditUrl').value;
-            
-            if (urlInput) {
-                resUrl.innerText = urlInput;
-                auditResult.classList.remove('hidden');
-                auditResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
-        });
-    }
-
     // 4. Modal Handler for Core Services
     const serviceModal = document.getElementById('serviceModal');
     const modalClose = document.getElementById('modalClose');
@@ -723,39 +725,50 @@ document.addEventListener('DOMContentLoaded', () => {
             const bodyEl = document.getElementById('modalBody');
             if (titleEl) titleEl.innerText = data.title;
             if (iconEl) iconEl.className = `modal-icon ${data.icon}`;
-            if (bodyEl) bodyEl.innerHTML = `<p>${data.description}</p>`;
-            serviceModal.classList.remove('hidden');
+            if (bodyEl) bodyEl.textContent = data.description;
+            if (!serviceModal.open) serviceModal.showModal();
         }
     };
 
     const closeServiceModal = () => {
-        if (serviceModal) {
-            serviceModal.classList.add('hidden');
-        }
+        serviceModal?.close();
     };
 
     window.openServiceModal = openServiceModal;
-    window.closeServiceModal = closeServiceModal;
 
     if (modalClose) {
         modalClose.addEventListener('click', closeServiceModal);
     }
 
-    window.addEventListener('click', (e) => {
-        if (e.target === serviceModal) {
-            closeServiceModal();
-        }
+    serviceModal?.querySelector('.modal-footer a').addEventListener('click', closeServiceModal);
+    serviceModal?.addEventListener('click', (event) => {
+        if (event.target === serviceModal) closeServiceModal();
     });
 
-    // 5. Contact Form Handler
-    const contactForm = document.getElementById('contactForm');
-    if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            alert('Thank you! Your message has been sent to Fidelity Solutions. We will get back to you shortly.');
-            contactForm.reset();
+    document.querySelectorAll('form[data-success]').forEach(form => {
+        const button = form.querySelector('button[type="submit"]');
+        const status = form.querySelector('.form-status');
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            button.disabled = true;
+            status.textContent = 'Sending…';
+            try {
+                const response = await fetch('/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams(new FormData(form))
+                });
+                if (!response.ok) throw new Error('Submission failed');
+                form.reset();
+                status.textContent = form.dataset.success;
+            } catch {
+                status.textContent = 'We couldn’t send your request. Please try again or contact us by email or WhatsApp.';
+            } finally {
+                button.disabled = false;
+            }
         });
-    }
+    });
 
     // 6. Website assistant
     const chatToggle = document.getElementById('chatToggle');
@@ -817,7 +830,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (includesAny('audit', 'seo score', 'website score', 'site score')) {
-            return "The SEO audit section on this page is a demonstration and does not run a live scan. Contact us with your website address if you’d like to discuss a proper website or SEO assessment.";
+            return "Request a free SEO audit through the form in the Free SEO Audit section. Share your website address and email so our team can follow up.";
         }
 
         if (includesAny('monitor', 'maintenance', 'website health', 'security', 'uptime', 'backup', 'performance')) {
