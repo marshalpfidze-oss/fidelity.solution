@@ -489,38 +489,18 @@ h1, h2, h3, h4 {
     border-radius: var(--radius-md);
     text-align: left;
 }
-.audit-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-}
-.score-pill {
-    background: var(--accent);
+.audit-result h4 {
+    margin-bottom: 8px;
     color: var(--white);
-    padding: 6px 16px;
-    border-radius: 20px;
-    font-weight: 700;
 }
-.audit-metrics {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    margin-bottom: 20px;
+.audit-result p {
+    margin-bottom: 0;
 }
-.metric-label { font-size: 0.85rem; color: var(--gray-300); }
-.progress-bar {
-    height: 8px;
-    background: rgba(255,255,255,0.1);
-    border-radius: 4px;
-    overflow: hidden;
-    margin-top: 5px;
+.form-status {
+    margin-top: 16px;
+    color: var(--primary-dark);
+    font-weight: 600;
 }
-.progress {
-    height: 100%;
-    background: var(--accent);
-}
-
 /* ==========================================================================
    Services Section
    ========================================================================== */
@@ -936,11 +916,11 @@ h1, h2, h3, h4 {
 
 /* Reference-inspired dark header, bold hero, and structured showcases */
 :root {
-    --primary: #c67a13;
-    --primary-dark: #9a5708;
-    --primary-light: #e4a43d;
-    --accent: #f0b948;
-    --accent-glow: rgba(240, 185, 72, 0.2);
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #60a5fa;
+    --accent: #06b6d4;
+    --accent-glow: rgba(6, 182, 212, 0.2);
     --dark: #101523;
     --dark-surface: #1b2232;
     --light-bg: #f6f7f9;
@@ -1005,7 +985,7 @@ html {
 }
 
 .social-icon-bar a {
-    color: #f0b948;
+    color: var(--accent);
 }
 
 .mobile-toggle {
@@ -1029,9 +1009,9 @@ html {
     inset: 0;
     pointer-events: none;
     background:
-        radial-gradient(circle at 82% 18%, rgba(240, 185, 72, 0.14), transparent 2px),
-        radial-gradient(circle at 89% 31%, rgba(240, 185, 72, 0.34), transparent 4px),
-        radial-gradient(circle at 72% 71%, rgba(240, 185, 72, 0.24), transparent 3px);
+        radial-gradient(circle at 82% 18%, rgba(96, 165, 250, 0.14), transparent 2px),
+        radial-gradient(circle at 89% 31%, rgba(96, 165, 250, 0.34), transparent 4px),
+        radial-gradient(circle at 72% 71%, rgba(96, 165, 250, 0.24), transparent 3px);
 }
 
 .hero-container {
@@ -1050,7 +1030,7 @@ html {
 }
 
 .text-gradient {
-    background: linear-gradient(110deg, #f8d575 0%, #e8a62e 55%, #c66d16 100%);
+    background: linear-gradient(110deg, #bfdbfe 0%, #60a5fa 55%, #2563eb 100%);
     -webkit-background-clip: text;
     background-clip: text;
 }
@@ -1062,9 +1042,9 @@ html {
 }
 
 .badge {
-    background: rgba(240, 185, 72, 0.12);
-    color: #f5c65d;
-    border: 1px solid rgba(240, 185, 72, 0.25);
+    background: rgba(6, 182, 212, 0.12);
+    color: #67e8f9;
+    border: 1px solid rgba(6, 182, 212, 0.25);
 }
 
 .btn-primary,
@@ -1098,7 +1078,7 @@ html {
 
 .plus,
 .stat-label {
-    color: #e8b44e;
+    color: #93c5fd;
 }
 
 .glass-card {
@@ -1108,11 +1088,11 @@ html {
 }
 
 .code-preview {
-    border: 1px solid rgba(240, 185, 72, 0.12);
+    border: 1px solid rgba(96, 165, 250, 0.12);
 }
 
 .bar {
-    background: linear-gradient(to top, #bd7318, #f3c45d);
+    background: linear-gradient(to top, #1d4ed8, #60a5fa);
 }
 
 .floating-badge {
@@ -1125,7 +1105,7 @@ html {
 
 .image-stack {
     background:
-        radial-gradient(circle at 30% 28%, rgba(240, 185, 72, 0.22), transparent 28%),
+        radial-gradient(circle at 30% 28%, rgba(96, 165, 250, 0.22), transparent 28%),
         linear-gradient(140deg, #171d2a, #283246);
     box-shadow: 0 24px 60px rgba(16, 21, 35, 0.16);
 }
@@ -1136,7 +1116,7 @@ html {
 
 .audit-card {
     background:
-        radial-gradient(ellipse at 90% 10%, rgba(198, 122, 19, 0.24), transparent 36%),
+        radial-gradient(ellipse at 90% 10%, rgba(37, 99, 235, 0.24), transparent 36%),
         linear-gradient(125deg, #101523, #202a3c);
 }
 
@@ -1163,13 +1143,13 @@ html {
 
 .service-card:hover,
 .team-card:hover {
-    border-color: rgba(198, 122, 19, 0.36);
+    border-color: rgba(37, 99, 235, 0.36);
     box-shadow: 0 20px 46px rgba(16, 21, 35, 0.11);
 }
 
 .service-icon,
 .team-avatar {
-    background: rgba(198, 122, 19, 0.1);
+    background: rgba(37, 99, 235, 0.1);
     color: var(--primary-dark);
 }
 
@@ -1179,7 +1159,7 @@ html {
 }
 
 .step-number {
-    color: rgba(198, 122, 19, 0.19);
+    color: rgba(37, 99, 235, 0.19);
 }
 
 .portfolio {
@@ -1195,7 +1175,7 @@ html {
 }
 
 .portfolio .sub-heading {
-    color: #f0b948;
+    color: #67e8f9;
 }
 
 .portfolio-grid {
@@ -1226,7 +1206,7 @@ html {
     position: relative;
     padding: 26px;
     background:
-        radial-gradient(circle at 82% 18%, rgba(240, 185, 72, 0.3), transparent 30%),
+        radial-gradient(circle at 82% 18%, rgba(96, 165, 250, 0.3), transparent 30%),
         linear-gradient(140deg, #222b3c, #111827);
 }
 
@@ -1307,7 +1287,7 @@ html {
 .preview-hero-copy span:nth-child(2) {
     width: 72%;
     height: 7px;
-    background: #c9801a;
+    background: #2563eb;
 }
 
 .preview-hero-copy span:nth-child(3) {
@@ -1322,7 +1302,7 @@ html {
     width: 36%;
     height: 72px;
     border-radius: 45% 45% 8px 8px;
-    background: linear-gradient(145deg, #eab650, #b6691a);
+    background: linear-gradient(145deg, #60a5fa, #1d4ed8);
 }
 
 .preview-cta {
@@ -1330,7 +1310,7 @@ html {
     height: 10px;
     margin-top: 11px;
     border-radius: 8px;
-    background: #c9801a;
+    background: #2563eb;
 }
 
 .preview-content-row {
@@ -1386,7 +1366,7 @@ html {
 }
 
 .dashboard-metrics span:nth-child(2) {
-    background: rgba(198, 122, 19, 0.18);
+    background: rgba(37, 99, 235, 0.18);
 }
 
 .dashboard-chart {
@@ -1403,7 +1383,7 @@ html {
     flex: 1;
     height: 35%;
     border-radius: 3px 3px 0 0;
-    background: #dca642;
+    background: #60a5fa;
 }
 
 .dashboard-chart i:nth-child(2n) { height: 65%; }
@@ -1425,7 +1405,7 @@ html {
     flex-direction: column;
     gap: 24px;
     background:
-        radial-gradient(circle at 82% 20%, rgba(198, 122, 19, 0.28), transparent 32%),
+        radial-gradient(circle at 82% 20%, rgba(37, 99, 235, 0.28), transparent 32%),
         linear-gradient(140deg, #222b3c, #111827);
 }
 
@@ -1446,14 +1426,14 @@ html {
     border: 1px solid rgba(255, 255, 255, 0.4);
     border-radius: 13px;
     background: rgba(255, 255, 255, 0.12);
-    color: #f5c45b;
+    color: #93c5fd;
 }
 
 .flow-node-main {
     width: 66px;
     height: 66px;
-    border-color: rgba(240, 185, 72, 0.65);
-    background: #c9801a;
+    border-color: rgba(96, 165, 250, 0.65);
+    background: #2563eb;
     color: #fff;
     font-size: 1.35rem;
 }
@@ -1461,7 +1441,7 @@ html {
 .flow-line {
     width: clamp(20px, 5vw, 62px);
     height: 2px;
-    background: linear-gradient(90deg, #b9c1cf, #eab650);
+    background: linear-gradient(90deg, #b9c1cf, #60a5fa);
 }
 
 .automation-caption {
@@ -1524,7 +1504,7 @@ html {
 
 .chat-toggle-btn,
 .chat-input-area button {
-    background: linear-gradient(135deg, #c9801a, #edb845);
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
 }
 
 .reply-chip:hover {
@@ -1990,7 +1970,7 @@ html {
 
 .partner-card[href]:hover {
     transform: translateY(-4px);
-    border-color: rgba(198, 122, 19, 0.36);
+    border-color: rgba(37, 99, 235, 0.36);
     box-shadow: 0 16px 34px rgba(16, 21, 35, 0.1);
 }
 
@@ -2078,9 +2058,9 @@ html {
 .motion-banner {
     overflow: hidden;
     padding: 18px 0;
-    border-bottom: 1px solid rgba(198, 122, 19, 0.16);
+    border-bottom: 1px solid rgba(37, 99, 235, 0.16);
     background: #101523;
-    color: #f0c15a;
+    color: #93c5fd;
 }
 
 .motion-banner-track,
@@ -2134,7 +2114,7 @@ html {
 .service-card:hover .service-icon,
 .service-card:focus-within .service-icon {
     transform: scale(1.06);
-    background: rgba(198, 122, 19, 0.16);
+    background: rgba(37, 99, 235, 0.16);
 }
 
 .work-preview > :not(img):not(video) {
@@ -2486,7 +2466,7 @@ body.chat-open .floating-whatsapp {
 
 .google-review-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(198, 122, 19, 0.38);
+    border-color: rgba(37, 99, 235, 0.38);
     box-shadow: 0 18px 34px rgba(16, 21, 35, 0.1);
 }
 
@@ -2590,7 +2570,7 @@ body.chat-open .floating-whatsapp {
     margin-bottom: 22px;
     place-items: center;
     border-radius: 14px;
-    background: rgba(198, 122, 19, 0.1);
+    background: rgba(37, 99, 235, 0.1);
     color: var(--primary-dark);
     font-size: 1.2rem;
 }

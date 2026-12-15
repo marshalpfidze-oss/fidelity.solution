@@ -393,6 +393,14 @@ const renderGoogleReviews = () => {
 
 document.addEventListener('DOMContentLoaded', () => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const submissionStatus = new URLSearchParams(window.location.search);
+    if (submissionStatus.get('audit') === 'success') {
+        document.getElementById('auditResult')?.classList.remove('hidden');
+    }
+    if (submissionStatus.get('contact') === 'success') {
+        document.getElementById('contactFormStatus')?.removeAttribute('hidden');
+    }
+
     const heroVideo = document.querySelector('.hero-video');
     const heroVideoSource = heroVideo && heroVideo.dataset.videoSrc.trim();
 
@@ -693,24 +701,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // 3. Interactive SEO Audit Tool Form Simulation
-    const auditForm = document.getElementById('seoAuditForm');
-    const auditResult = document.getElementById('auditResult');
-    const resUrl = document.getElementById('resUrl');
-
-    if (auditForm) {
-        auditForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const urlInput = document.getElementById('auditUrl').value;
-            
-            if (urlInput) {
-                resUrl.innerText = urlInput;
-                auditResult.classList.remove('hidden');
-                auditResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
-        });
-    }
-
     // 4. Modal Handler for Core Services
     const serviceModal = document.getElementById('serviceModal');
     const modalClose = document.getElementById('modalClose');
@@ -746,16 +736,6 @@ document.addEventListener('DOMContentLoaded', () => {
             closeServiceModal();
         }
     });
-
-    // 5. Contact Form Handler
-    const contactForm = document.getElementById('contactForm');
-    if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            alert('Thank you! Your message has been sent to Fidelity Solutions. We will get back to you shortly.');
-            contactForm.reset();
-        });
-    }
 
     // 6. Website assistant
     const chatToggle = document.getElementById('chatToggle');

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fidelity Solutions | Premium Digital Marketing & Software Engineering</title>
+    <meta name="description" content="Fidelity Solutions helps businesses grow with web and app development, SEO, digital marketing, and AI automation from Victoria Falls, Zimbabwe.">
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
@@ -33,9 +34,9 @@
 
             <div class="nav-actions">
                 <div class="social-icon-bar">
-                    <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab font-icon fa-instagram"></i></a>
-                    <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab font-icon fa-facebook-f"></i></a>
-                    <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fab font-icon fa-linkedin-in"></i></a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab font-icon fa-instagram"></i></a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab font-icon fa-facebook-f"></i></a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab font-icon fa-linkedin-in"></i></a>
                 </div>
                 <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
                     <i class="fas fa-bars"></i>
@@ -44,6 +45,7 @@
         </div>
     </header>
 
+    <main>
     <!-- Hero Section -->
     <section id="home" class="hero">
         <video class="hero-video" autoplay muted loop playsinline preload="none" data-video-src="" aria-hidden="true"></video>
@@ -56,7 +58,7 @@
                 <p>We transform businesses through high-converting web development, targeted SEO campaigns, interactive AI integrations, and high-impact digital marketing strategies.</p>
                 
                 <div class="hero-cta-group">
-                    <a href="#audit" class="btn btn-primary"><i class="fas fa-chart-line"></i> Check Your SEO Score</a>
+                    <a href="#audit" class="btn btn-primary"><i class="fas fa-chart-line"></i> Request a Free SEO Audit</a>
                     <a href="#services" class="btn btn-secondary">Explore Services <i class="fas fa-arrow-right"></i></a>
                 </div>
 
@@ -371,49 +373,22 @@
         <div class="container">
             <div class="audit-card">
                 <div class="audit-content">
-                    <span class="sub-heading light">Instant Website Health & SEO Score</span>
-                    <h2>Check Your Website Performance</h2>
-                    <p>Enter your website URL below to run an instant analysis on speed, SEO score, mobile responsiveness, and site security.</p>
+                    <span class="sub-heading light">Free Website SEO Audit</span>
+                    <h2>Request a Website Performance Review</h2>
+                    <p>Share your website URL and our team will follow up with a tailored review. This form requests an audit; it does not run an automated scan.</p>
 
-                    <form id="seoAuditForm" class="audit-form">
+                    <form id="seoAuditForm" class="audit-form" name="seo-audit" method="POST" data-netlify="true" action="/?audit=success">
+                        <input type="hidden" name="form-name" value="seo-audit">
                         <div class="input-group">
-                            <i class="fas fa-globe"></i>
-                            <input type="url" id="auditUrl" placeholder="https://yourwebsite.com" required>
-                            <button type="submit" class="btn btn-accent">Run Audit <i class="fas fa-search"></i></button>
+                            <i class="fas fa-globe" aria-hidden="true"></i>
+                            <input type="url" id="auditUrl" name="website-url" aria-label="Website URL to review" placeholder="https://yourwebsite.com" required>
+                            <button type="submit" class="btn btn-accent">Request Free Audit <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                         </div>
                     </form>
 
-                    <!-- Audit Result Card (Hidden by default) -->
-                    <div id="auditResult" class="audit-result hidden">
-                        <div class="audit-header">
-                            <div>
-                                <h4 id="resUrl">https://example.com</h4>
-                                <small>Audit generated just now</small>
-                            </div>
-                            <div class="score-pill" id="scorePill">Score: 88/100</div>
-                        </div>
-                        <div class="audit-metrics">
-                            <div class="metric">
-                                <span class="metric-label">SEO Optimization</span>
-                                <div class="progress-bar"><div class="progress" style="width: 85%;"></div></div>
-                            </div>
-                            <div class="metric">
-                                <span class="metric-label">Page Load Speed</span>
-                                <div class="progress-bar"><div class="progress" style="width: 72%;"></div></div>
-                            </div>
-                            <div class="metric">
-                                <span class="metric-label">Mobile Usability</span>
-                                <div class="progress-bar"><div class="progress" style="width: 94%;"></div></div>
-                            </div>
-                            <div class="metric">
-                                <span class="metric-label">Security & SSL</span>
-                                <div class="progress-bar"><div class="progress" style="width: 100%;"></div></div>
-                            </div>
-                        </div>
-                        <div class="audit-action">
-                            <p><i class="fas fa-lightbulb text-warning"></i> <strong>Recommendation:</strong> Improve mobile image compression and meta-descriptions to boost rankings by 25%.</p>
-                            <a href="#contact" class="btn btn-outline btn-sm">Get Help Fixing Issues</a>
-                        </div>
+                    <div id="auditResult" class="audit-result hidden" role="status">
+                        <h4>Thanks, your audit request has been received.</h4>
+                        <p>Our team will follow up to discuss your website review.</p>
                     </div>
                 </div>
             </div>
@@ -545,19 +520,20 @@
                 </div>
 
                 <div class="contact-form-card">
-                    <form id="contactForm">
+                    <form id="contactForm" name="contact" method="POST" data-netlify="true" action="/?contact=success">
+                        <input type="hidden" name="form-name" value="contact">
                         <h3>Send Us a Message</h3>
                         <div class="form-group">
                             <label for="name">Your Name</label>
-                            <input type="text" id="name" required placeholder="John Doe">
+                            <input type="text" id="name" name="name" required placeholder="John Doe">
                         </div>
                         <div class="form-group">
                             <label for="email">Email Address</label>
-                            <input type="email" id="email" required placeholder="john@company.com">
+                            <input type="email" id="email" name="email" required placeholder="john@company.com">
                         </div>
                         <div class="form-group">
                             <label for="service">Interested Service</label>
-                            <select id="service" required>
+                            <select id="service" name="service" required>
                                 <option value="" disabled selected>Select a Service</option>
                                 <option value="Web Development">Web Development</option>
                                 <option value="App Development">App Development</option>
@@ -570,14 +546,17 @@
                         </div>
                         <div class="form-group">
                             <label for="message">Project Brief / Message</label>
-                            <textarea id="message" rows="4" required placeholder="Tell us about your project or goals..."></textarea>
+                            <textarea id="message" name="message" rows="4" required placeholder="Tell us about your project or goals..."></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary btn-block">Send Message <i class="fas fa-paper-plane"></i></button>
+                        <p id="contactFormStatus" class="form-status" role="status" hidden>Thanks, your message has been received. Our team will be in touch.</p>
                     </form>
                 </div>
             </div>
         </div>
     </section>
+
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -588,9 +567,9 @@
                 </a>
                 <p>High-impact digital marketing, custom software engineering, and AI automation tailored for growing businesses.</p>
                 <div class="footer-socials">
-                    <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                 </div>
             </div>
 
