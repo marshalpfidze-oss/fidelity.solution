@@ -6,5 +6,9 @@ node_modules/
 Thumbs.db
 .vscode/
 
+# Local editor/scratch files
+Untitled-*.js
+t ===== LOCAL WEBSITE =====
+
 # Local Netlify folder
 .netlify
