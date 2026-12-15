@@ -1,0 +1,11 @@
+.gitignore
+_redirects
+app.js
+fidelity.solution/app.js
+fidelity.solution/index.html
+fidelity.solution/stlye.css
+fidelity.solution/style.css
+index.html
+netlify.toml
+stlye.css
+style.css
