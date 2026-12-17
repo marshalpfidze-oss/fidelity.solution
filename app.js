@@ -63,20 +63,20 @@ const googleReviewData = {
 };
 
 const teamMembers = [
-    {
+     {
         id: 'team-member-01',
-        name: 'Ray P. Karipache',
-        position: 'Chief Strategic Officer',
-        photo: 'assets/images/team/teamray.jpeg',
-        biography: 'Chief Strategic Officer responsible for driving the overall strategic direction and growth initiatives of the company.',
-        socialLinks: []
-    },
-    {
-        id: 'team-member-02',
         name: 'Tony Witness N.',
         position: 'Founder & Chief Executive Officer',
         photo: 'assets/images/team/teamtony.png',
         biography: 'Founder & Chief Executive Officer leading product strategy, technical development, and digital growth to build scalable, high-impact web and brand experiences.',
+        socialLinks: []
+    },
+    {
+        id: 'team-member-02',
+        name: 'Ray P. Karipache',
+        position: 'Chief Strategic Officer',
+        photo: 'assets/images/team/teamray.jpeg',
+        biography: 'Chief Strategic Officer responsible for driving the overall strategic direction and growth initiatives of the company.',
         socialLinks: []
     },
     {
@@ -129,8 +129,8 @@ const teamMembers = [
     },
     {
         id: '79-182426D-73',
-        name: 'Emmanuel Mthandazo Dube',
-        position: 'Graphic Designer & Media Quality Control Officer',
+        name: 'Anthony Veremu ',
+        position: 'Graphic Designer & Video Grapher ',
         photo: 'assets/images/team/teamemma.png',
         biography: 'Graphic Designer & Media Quality Control Officer creating compelling brand visuals while ensuring every graphic, video, and digital asset meets high standards of polish, consistency, and accuracy before launch.',
         socialLinks: []
@@ -170,13 +170,13 @@ const partners = [
     },
     {
         name: 'Spring Villa Guest Lodge & Campsite',
-        website: 'https://mthandazoemmanuel2-oss.github.io/Spring-Villa-Guest-Lodge-Campsite/index.html',
+        website: 'https://springvillaguestlodge.co.zw/',
         logo: 'assets/images/partners/spring-villa.png',
         logoAvailable: true
     },
     {
         name: 'Chikara Business Consultancy',
-        website: null,
+        website:'https://chikarabusinessconsultancy.netlify.app/',
         logo: 'assets/images/partners/Chikara Logo.png',
         logoAvailable: true
     },
@@ -232,6 +232,12 @@ const partners = [
         name: 'uncommon.org',
         website: 'https://uncommon.org/',
         logo: 'assets/images/partners/uncommon.png',
+        logoAvailable: true
+    },
+    {
+        name: 'Chikopokopo Helicopters',
+        website: 'https://chikopokopo.com/',
+        logo: 'assets/images/partners/chikopokopo helicopters.png',
         logoAvailable: true
     }
 ];
