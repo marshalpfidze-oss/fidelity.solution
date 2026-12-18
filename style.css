@@ -41,6 +41,13 @@ body {
     margin: 0;
 }
 
+img,
+video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
 html {
     scroll-behavior: smooth;
     font-family: 'Inter', sans-serif;
@@ -93,7 +100,7 @@ h1, h2, h3, h4 {
     margin: 0 auto 50px auto;
 }
 .section-header h2 {
-    font-size: 2.4rem;
+    font-size: clamp(1.8rem, 3.2vw, 2.4rem);
     font-weight: 800;
     color: var(--dark);
     margin-bottom: 15px;
@@ -113,6 +120,7 @@ h1, h2, h3, h4 {
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    min-height: 44px;
     padding: 12px 26px;
     font-size: 0.95rem;
     font-weight: 600;
@@ -241,11 +249,20 @@ h1, h2, h3, h4 {
 }
 .mobile-toggle {
     display: none;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px;
+    place-items: center;
+    border-radius: var(--radius-sm);
     background: none;
     border: none;
     font-size: 1.4rem;
     color: var(--dark);
     cursor: pointer;
+}
+.mobile-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
 /* ==========================================================================
@@ -400,6 +417,12 @@ h1, h2, h3, h4 {
     display: flex;
     align-items: center;
     justify-content: center;
+}
+.stack-img.main-img {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
 }
 .about-photo {
     width: 100%;
@@ -932,7 +955,15 @@ h1, h2, h3, h4 {
 @media (max-width: 480px) {
     .badge-1 { right: 0; }
     .badge-2 { left: 0; }
-    .experience-badge { right: 0; }
+    .experience-badge {
+        right: 0;
+        bottom: -12px;
+        max-width: 142px;
+        padding: 14px;
+    }
+
+    .experience-badge h3 { font-size: 1.8rem; }
+    .experience-badge p { font-size: 0.72rem; }
 }
 
 /* Reference-inspired dark header, bold hero, and structured showcases */
@@ -1240,6 +1271,10 @@ html {
     height: 100%;
     object-fit: cover;
     transition: transform 0.5s cubic-bezier(0.2, 0.72, 0.25, 1);
+}
+.work-preview img {
+    object-fit: contain;
+    padding: 8px;
 }
 
 .preview-browser,
@@ -1588,7 +1623,18 @@ html {
     }
 
     .mobile-toggle {
-        display: block;
+        display: grid;
+    }
+
+    body.nav-open {
+        overflow: hidden;
+    }
+}
+
+@media (max-width: 1200px) {
+    .image-stack {
+        height: auto;
+        aspect-ratio: 953 / 768;
     }
 }
 
@@ -1625,6 +1671,19 @@ html {
     .portfolio-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .chat-widget {
+        right: max(16px, env(safe-area-inset-right, 0px));
+        bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    }
+
+    .chat-panel {
+        right: 0;
+        width: min(360px, calc(100vw - 32px));
+        max-height: calc(100vh - 160px);
+        max-height: calc(100dvh - 160px);
+    }
+
 }
 
 @media (max-width: 560px) {
@@ -1639,6 +1698,17 @@ html {
     .hero-cta-group .btn {
         width: 100%;
         justify-content: center;
+    }
+
+    .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .stat-label {
+        font-size: 0.75rem;
+        line-height: 1.35;
     }
 
     .contact-form-card {
@@ -2231,6 +2301,13 @@ html {
 .floating-whatsapp:focus-visible {
     outline: 3px solid #128c7e;
     outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+    .floating-whatsapp {
+        right: calc(86px + env(safe-area-inset-right, 0px));
+        bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    }
 }
 
 .info-item p a {

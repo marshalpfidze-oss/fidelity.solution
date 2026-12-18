@@ -641,27 +641,44 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileToggle = document.getElementById('mobileToggle');
     const navLinks = document.getElementById('navLinks');
 
-    if (mobileToggle) {
-        mobileToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            document.body.classList.toggle('nav-open', navLinks.classList.contains('active'));
+    if (mobileToggle && navLinks) {
+        const mobileNav = window.matchMedia('(max-width: 1040px)');
+        const setNavigationOpen = (isOpen, restoreFocus = false) => {
+            const isMenuOpen = isOpen && mobileNav.matches;
+            navLinks.classList.toggle('active', isMenuOpen);
+            navLinks.inert = mobileNav.matches && !isMenuOpen;
+            navLinks.setAttribute('aria-hidden', String(mobileNav.matches && !isMenuOpen));
+            document.body.classList.toggle('nav-open', isMenuOpen);
+            mobileToggle.setAttribute('aria-expanded', String(isMenuOpen));
+            mobileToggle.setAttribute('aria-label', isMenuOpen ? 'Close navigation menu' : 'Open navigation menu');
+
             const icon = mobileToggle.querySelector('i');
-            if (navLinks.classList.contains('active')) {
-                icon.className = 'fas fa-xmark';
-            } else {
-                icon.className = 'fas fa-bars';
+            if (icon) {
+                icon.className = isMenuOpen ? 'fas fa-xmark' : 'fas fa-bars';
+            }
+
+            if (restoreFocus) {
+                mobileToggle.focus();
+            }
+        };
+
+        setNavigationOpen(false);
+        mobileToggle.addEventListener('click', () => {
+            setNavigationOpen(!navLinks.classList.contains('active'));
+        });
+
+        navLinks.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => setNavigationOpen(false));
+        });
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && navLinks.classList.contains('active')) {
+                setNavigationOpen(false, true);
             }
         });
-    }
 
-    // Close menu on link click
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-            document.body.classList.remove('nav-open');
-            if(mobileToggle) mobileToggle.querySelector('i').className = 'fas fa-bars';
-        });
-    });
+        mobileNav.addEventListener('change', () => setNavigationOpen(false));
+    }
 
     // 2. Animate the published company statistics when they enter view.
     const statNumbers = document.querySelectorAll('.stat-number[data-target]');
